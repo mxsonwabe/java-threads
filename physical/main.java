@@ -8,11 +8,11 @@
 void main() throws InterruptedException {
   // Maximum number of `runs` to create => The number of task/jobs we want to
   // simulate running
-  var maxRounds = 20_000;
+  var maxRounds = 10_000;
   
   // start timer
   long begin = System.nanoTime();
-  System.out.println("Stating Application...");
+  System.out.println("Starting Threads Application...");
 
   // create a thread safe variable to use in task simulation
   AtomicInteger counter = new AtomicInteger();
