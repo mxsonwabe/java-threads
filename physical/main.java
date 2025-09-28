@@ -8,7 +8,7 @@
 void main() throws InterruptedException {
   // Maximum number of `runs` to create => The number of task/jobs we want to
   // simulate running
-  var maxRounds = 10_000;
+  var maxRounds = 100_000;
   
   // start timer
   long begin = System.nanoTime();
@@ -21,6 +21,7 @@ void main() throws InterruptedException {
   // threads we want to simulate
   var threads = IntStream.range(0, maxRounds)
       .mapToObj(i -> new Thread(() -> {
+        // System.out.printf("Entering p_thread:\n\t%s\n", Thread.currentThread());
         // in each of the `maxRounds` threads "do" the following work
         try {
           Thread.sleep(5_000); // sleep to simulate some IO
@@ -28,6 +29,7 @@ void main() throws InterruptedException {
           throw new AssertionError(e);
         }
         
+        // System.out.printf("Exiting p_thread:\n\t%s\n", Thread.currentThread());
         counter.incrementAndGet(); // simulate a bit of CPU work, Atomically get the counter, increment it, and
                                    // return it in the thread.
       }))

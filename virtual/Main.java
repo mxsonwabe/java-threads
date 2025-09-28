@@ -4,7 +4,7 @@ import java.util.stream.IntStream;
 public class Main {
     public static void main(String[] args) throws InterruptedException {
         // How many 'tasks' we want to simulate
-        var maxRounds = 10_000;
+        var maxRounds = 100_000;
 
         // start timer
         long begin = System.nanoTime();
@@ -15,11 +15,14 @@ public class Main {
 
         // create a task to execute in virtual thread
         Runnable task = () -> {
+            // System.out.printf("Entering v_thread:\n\t%s\n", Thread.currentThread());
             try {
                 Thread.sleep(5_000);
             } catch (InterruptedException e) {
                 throw new AssertionError();
             }
+
+            // System.out.printf("Exiting v_thread:\n\t%s\n", Thread.currentThread());
             counter.incrementAndGet();
         };
 
